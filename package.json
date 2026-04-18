@@ -1,12 +1,56 @@
 {
   "name": "vitepress-template-fluent",
   "version": "0.1.0",
-  "description": "VitePress template with Fluent UI Web Components in Office 365 style",
+  "description": "A VitePress custom theme styled after Microsoft Fluent 2 — clean typography, restrained accents, and ready-made landing components.",
   "type": "module",
+  "main": "./theme/index.ts",
+  "types": "./theme/index.ts",
+  "exports": {
+    ".": {
+      "types": "./theme/index.ts",
+      "default": "./theme/index.ts"
+    },
+    "./styles/*": "./theme/styles/*",
+    "./components/*": "./theme/components/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "theme",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "vitepress",
+    "vitepress-theme",
+    "fluent",
+    "fluent-ui",
+    "fluent-design",
+    "office-365",
+    "vue",
+    "template"
+  ],
+  "author": "undownding",
+  "license": "MIT",
+  "homepage": "https://undownding.github.io/vitepress-template-fluent/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/undownding/vitepress-template-fluent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/undownding/vitepress-template-fluent/issues"
+  },
   "scripts": {
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs"
+  },
+  "peerDependencies": {
+    "vitepress": "^1.5.0",
+    "vue": "^3.5.0"
+  },
+  "dependencies": {
+    "@fluentui/web-components": "^2.5.16",
+    "@microsoft/fast-element": "^1.14.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -14,8 +58,7 @@
     "vitepress": "^1.5.0",
     "vue": "^3.5.13"
   },
-  "dependencies": {
-    "@fluentui/web-components": "^2.5.16",
-    "@microsoft/fast-element": "^1.14.0"
+  "publishConfig": {
+    "access": "public"
   }
 }
