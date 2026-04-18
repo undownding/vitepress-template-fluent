@@ -1,0 +1,21 @@
+html,
+body {
+  background: var(--fluent-bg);
+  color: var(--fluent-fg);
+  font-family: var(--vp-font-family-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reset baseline for Fluent anchors to inherit body color */
+fluent-anchor {
+  --anchor-color: var(--fluent-fg);
+}
+
+/* Section rhythm helpers usable from markdown */
+.section-divider {
+  max-width: 1200px;
+  margin: 0 auto;
+  border: none;
+  border-top: 1px solid var(--fluent-border);
+  opacity: 0.7;
+}

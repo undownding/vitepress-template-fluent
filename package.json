@@ -1,0 +1,21 @@
+{
+  "name": "vitepress-template-fluent",
+  "version": "0.1.0",
+  "description": "VitePress template with Fluent UI Web Components in Office 365 style",
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.6.3",
+    "vitepress": "^1.5.0",
+    "vue": "^3.5.13"
+  },
+  "dependencies": {
+    "@fluentui/web-components": "^2.5.16",
+    "@microsoft/fast-element": "^1.14.0"
+  }
+}
