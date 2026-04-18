@@ -32,10 +32,10 @@ const nav = [
     <div class="hdr__inner">
       <a class="brand" href="/">
         <span class="brand__mark" aria-hidden="true">
-          <span class="sq sq--r" />
-          <span class="sq sq--g" />
-          <span class="sq sq--b" />
-          <span class="sq sq--y" />
+          <span class="sq" />
+          <span class="sq" />
+          <span class="sq" />
+          <span class="sq" />
         </span>
         <span class="brand__name">Fluent Workspace</span>
       </a>
@@ -76,14 +76,14 @@ const nav = [
   position: sticky;
   top: 0;
   z-index: 40;
-  backdrop-filter: saturate(180%) blur(10px);
-  background: color-mix(in srgb, var(--fluent-bg) 80%, transparent);
-  transition: box-shadow 0.2s ease, background 0.2s ease;
+  backdrop-filter: saturate(180%) blur(12px);
+  background: color-mix(in srgb, var(--fluent-bg) 85%, transparent);
+  transition: box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   border-bottom: 1px solid transparent;
 }
 .hdr--scrolled {
   border-bottom-color: var(--fluent-border);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2px rgba(var(--fluent-shadow-rgb), 0.04);
 }
 .hdr__inner {
   max-width: 1440px;
@@ -107,11 +107,15 @@ const nav = [
   grid-template: repeat(2, 10px) / repeat(2, 10px);
   gap: 2px;
 }
-.sq { width: 10px; height: 10px; border-radius: 1px; }
-.sq--r { background: #f25022; }
-.sq--g { background: #7fba00; }
-.sq--b { background: #00a4ef; }
-.sq--y { background: #ffb900; }
+.sq {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--fluent-accent);
+}
+.sq:nth-child(2) { opacity: 0.7; }
+.sq:nth-child(3) { opacity: 0.55; }
+.sq:nth-child(4) { opacity: 0.4; }
 .brand__name {
   font-size: 15px;
   letter-spacing: -0.01em;

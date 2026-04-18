@@ -22,9 +22,7 @@ withDefaults(defineProps<Props>(), {
 <template>
   <section class="hero">
     <div class="hero__bg" aria-hidden="true">
-      <span class="blob blob--a" />
-      <span class="blob blob--b" />
-      <span class="blob blob--c" />
+      <span class="glow" />
     </div>
 
     <div class="hero__grid">
@@ -80,6 +78,7 @@ withDefaults(defineProps<Props>(), {
   position: relative;
   overflow: hidden;
   padding: 96px 32px 72px;
+  background: var(--fluent-bg);
 }
 .hero__bg {
   position: absolute;
@@ -87,15 +86,21 @@ withDefaults(defineProps<Props>(), {
   z-index: 0;
   pointer-events: none;
 }
-.blob {
+.glow {
   position: absolute;
+  top: -240px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 560px;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.55;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--fluent-accent) 16%, transparent),
+    transparent 65%
+  );
+  filter: blur(40px);
 }
-.blob--a { width: 520px; height: 520px; background: #0078d4; top: -160px; left: -120px; }
-.blob--b { width: 420px; height: 420px; background: #8661c5; bottom: -120px; right: 5%; opacity: 0.45; }
-.blob--c { width: 300px; height: 300px; background: #50e6ff; top: 30%; right: 25%; opacity: 0.3; }
 
 .hero__grid {
   position: relative;
@@ -118,18 +123,9 @@ withDefaults(defineProps<Props>(), {
   font-size: clamp(40px, 5.5vw, 68px);
   line-height: 1.05;
   letter-spacing: -0.02em;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 20px;
-  background: linear-gradient(90deg, #0b5fb0, #8661c5 60%, #1f1f1f);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-:global(.dark) .hero__title {
-  background: linear-gradient(90deg, #79c0ff, #b392f0 60%, #ffffff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--fluent-fg);
 }
 .hero__desc {
   font-size: 18px;
@@ -152,21 +148,20 @@ withDefaults(defineProps<Props>(), {
 }
 .trust-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: #2ea043;
-  box-shadow: 0 0 0 4px color-mix(in srgb, #2ea043 25%, transparent);
+  background: #13a10e;
+  box-shadow: 0 0 0 4px color-mix(in srgb, #13a10e 20%, transparent);
 }
 
 .hero__visual { display: flex; justify-content: center; }
 .glass {
   width: 100%;
   max-width: 520px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--fluent-bg) 70%, transparent);
+  border-radius: 12px;
+  background: var(--fluent-surface);
   border: 1px solid var(--fluent-border);
   box-shadow:
-    0 30px 60px -15px rgba(15, 23, 42, 0.25),
-    0 8px 20px -8px rgba(15, 23, 42, 0.15);
-  backdrop-filter: blur(16px) saturate(180%);
+    0 20px 40px -20px rgba(var(--fluent-shadow-rgb), 0.18),
+    0 4px 12px -6px rgba(var(--fluent-shadow-rgb), 0.08);
   overflow: hidden;
 }
 .glass__bar {
@@ -174,37 +169,35 @@ withDefaults(defineProps<Props>(), {
   gap: 6px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--fluent-border);
-  background: color-mix(in srgb, var(--fluent-subtle) 60%, transparent);
+  background: var(--fluent-subtle);
 }
 .glass__bar span {
   width: 10px; height: 10px; border-radius: 50%;
-  background: var(--fluent-border);
+  background: var(--fluent-border-strong);
 }
-.glass__bar span:first-child { background: #ff5f57; }
-.glass__bar span:nth-child(2) { background: #febc2e; }
-.glass__bar span:nth-child(3) { background: #28c840; }
 .glass__body { padding: 20px; }
 
 .mock { display: grid; grid-template-columns: 120px 1fr; gap: 18px; }
 .mock__side { display: flex; flex-direction: column; gap: 10px; }
 .mock__avatar {
   width: 44px; height: 44px; border-radius: 50%;
-  background: linear-gradient(135deg, #0078d4, #8661c5);
+  background: var(--fluent-accent);
 }
 .mock__line {
   height: 8px; border-radius: 4px;
-  background: var(--fluent-subtle);
+  background: var(--fluent-subtle-2);
 }
 .mock__line--short { width: 60%; }
 .mock__main { display: flex; flex-direction: column; gap: 14px; }
 .mock__heading {
   height: 18px; width: 60%; border-radius: 4px;
-  background: linear-gradient(90deg, #0078d4, #8661c5);
+  background: var(--fluent-accent);
+  opacity: 0.85;
 }
 .mock__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .mock__row span {
   height: 36px; border-radius: 6px;
-  background: var(--fluent-subtle);
+  background: var(--fluent-subtle-2);
 }
 
 @media (max-width: 960px) {

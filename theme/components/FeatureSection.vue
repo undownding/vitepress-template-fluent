@@ -77,7 +77,7 @@ withDefaults(defineProps<Props>(), {
 }
 .fs__title {
   font-size: clamp(28px, 3.2vw, 40px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0 0 16px;
   line-height: 1.15;
@@ -119,34 +119,36 @@ withDefaults(defineProps<Props>(), {
   min-height: 320px;
   background-size: cover;
   background-position: center;
-  border-radius: 16px;
-  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 16px 32px -18px rgba(var(--fluent-shadow-rgb), 0.25);
 }
 .fs__placeholder {
   position: relative;
   width: 100%;
   min-height: 340px;
-  border-radius: 16px;
+  border-radius: 12px;
   background:
-    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--fluent-accent) 20%, transparent), transparent 60%),
-    linear-gradient(135deg, #eef3ff, #f6e8ff);
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--fluent-accent) 10%, transparent), transparent 65%),
+    var(--fluent-subtle);
+  border: 1px solid var(--fluent-border);
   overflow: hidden;
-}
-:global(.dark) .fs__placeholder {
-  background:
-    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--fluent-accent) 40%, transparent), transparent 60%),
-    linear-gradient(135deg, #1f2a44, #2a1f44);
 }
 .shape {
   position: absolute;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.25);
+  border-radius: 12px;
+  background: var(--fluent-surface);
+  border: 1px solid var(--fluent-border);
+  box-shadow: 0 6px 16px -8px rgba(var(--fluent-shadow-rgb), 0.15);
 }
-:global(.dark) .shape { background: rgba(255, 255, 255, 0.08); }
 .shape--a { width: 52%; height: 44%; top: 14%; left: 10%; }
 .shape--b { width: 38%; height: 34%; top: 46%; left: 36%; transform: rotate(-6deg); }
-.shape--c { width: 30%; height: 28%; top: 22%; right: 10%; transform: rotate(8deg); background: var(--fluent-accent); opacity: 0.85; }
+.shape--c {
+  width: 30%; height: 28%; top: 22%; right: 10%;
+  transform: rotate(8deg);
+  background: var(--fluent-accent);
+  border-color: transparent;
+  opacity: 0.9;
+}
 
 @media (max-width: 900px) {
   .fs { padding: 56px 20px; }

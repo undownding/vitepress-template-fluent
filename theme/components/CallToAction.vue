@@ -45,17 +45,16 @@ withDefaults(defineProps<Props>(), {
   align-items: center;
   text-align: center;
   gap: 20px;
-  padding: 56px 32px;
-  border-radius: 20px;
+  padding: 64px 32px;
+  border-radius: 16px;
   background:
-    radial-gradient(circle at 20% 10%, color-mix(in srgb, #8661c5 22%, transparent), transparent 60%),
-    radial-gradient(circle at 80% 100%, color-mix(in srgb, #0078d4 22%, transparent), transparent 60%),
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--fluent-accent) 10%, transparent), transparent 60%),
     var(--fluent-surface);
   border: 1px solid var(--fluent-border);
 }
 .cta__title {
   font-size: clamp(24px, 3vw, 36px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0;
 }

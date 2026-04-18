@@ -103,7 +103,7 @@ const columns = [
 
 .ft__bar {
   border-top: 1px solid var(--fluent-border);
-  background: color-mix(in srgb, var(--fluent-bg) 80%, black 6%);
+  background: var(--fluent-subtle-2);
 }
 .ft__bar-inner {
   max-width: 1280px;

@@ -115,7 +115,7 @@ withDefaults(defineProps<Props>(), {
 }
 .pg__title {
   font-size: clamp(28px, 3.6vw, 44px);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0 0 14px;
 }
@@ -134,11 +134,11 @@ withDefaults(defineProps<Props>(), {
 .tile {
   position: relative;
   display: grid;
-  grid-template-columns: 48px 1fr auto;
+  grid-template-columns: 44px 1fr auto;
   gap: 16px;
   align-items: flex-start;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--fluent-border);
   background: var(--fluent-surface);
   text-decoration: none;
@@ -147,18 +147,17 @@ withDefaults(defineProps<Props>(), {
 }
 .tile:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--fluent-accent) 60%, var(--fluent-border));
-  box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.2);
+  border-color: color-mix(in srgb, var(--fluent-accent) 50%, var(--fluent-border));
+  box-shadow: 0 8px 20px -10px rgba(var(--fluent-shadow-rgb), 0.18);
 }
 .tile__icon {
-  width: 48px; height: 48px;
-  border-radius: 10px;
+  width: 44px; height: 44px;
+  border-radius: 8px;
   color: #fff;
-  font-weight: 700;
-  font-size: 20px;
+  font-weight: 600;
+  font-size: 18px;
   display: grid;
   place-items: center;
-  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.15);
 }
 .tile__body { min-width: 0; }
 .tile__row {
